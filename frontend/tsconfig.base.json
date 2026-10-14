@@ -1,0 +1,66 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "rootDir": ".",
+    "sourceMap": true,
+    "declaration": false,
+    "moduleResolution": "bundler",
+    "emitDecoratorMetadata": true,
+    "experimentalDecorators": true,
+    "importHelpers": true,
+    "target": "es2015",
+    "module": "esnext",
+    "lib": [
+      "es2020",
+      "dom"
+    ],
+    "skipLibCheck": true,
+    "skipDefaultLibCheck": true,
+    "strict": false,
+    "paths": {
+      "@nextjob-coach/ui/badge": [
+        "./libs/ui/badge/src/index.ts"
+      ],
+      "@nextjob-coach/ui/button": [
+        "./libs/ui/button/src/index.ts"
+      ],
+      "@nextjob-coach/ui/card": [
+        "./libs/ui/card/src/index.ts"
+      ],
+      "@nextjob-coach/ui/checkbox": [
+        "./libs/ui/checkbox/src/index.ts"
+      ],
+      "@nextjob-coach/ui/dialog": [
+        "./libs/ui/dialog/src/index.ts"
+      ],
+      "@nextjob-coach/ui/input": [
+        "./libs/ui/input/src/index.ts"
+      ],
+      "@nextjob-coach/ui/label": [
+        "./libs/ui/label/src/index.ts"
+      ],
+      "@nextjob-coach/ui/select": [
+        "./libs/ui/select/src/index.ts"
+      ],
+      "@nextjob-coach/ui/separator": [
+        "./libs/ui/separator/src/index.ts"
+      ],
+      "@nextjob-coach/ui/tabs": [
+        "./libs/ui/tabs/src/index.ts"
+      ],
+      "@nextjob-coach/ui/utils": [
+        "./libs/ui/utils/src/index.ts"
+      ]
+    },
+    "noUncheckedSideEffectImports": false,
+    "types": [
+      "*"
+    ],
+    "esModuleInterop": false,
+    "ignoreDeprecations": "6.0"
+  },
+  "exclude": [
+    "node_modules",
+    "tmp"
+  ]
+}

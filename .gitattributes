@@ -1,0 +1,2 @@
+# Git hooks must use LF line endings to run on Linux/macOS
+.githooks/* text eol=lf

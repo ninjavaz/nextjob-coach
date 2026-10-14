@@ -1,0 +1,190 @@
+<div class="mx-auto max-w-3xl px-4 py-8">
+  <header class="mb-8">
+    <h1 class="text-2xl font-semibold">UI showcase</h1>
+    <p class="text-muted-foreground text-sm">
+      Every shared component from <code>&#64;nextjob-coach/ui</code>, with its
+      variants and states.
+    </p>
+  </header>
+
+  <!-- Button -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Button</h2>
+
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      @for (variant of buttonVariants; track variant) {
+        <button hlmBtn [variant]="variant">{{ variant }}</button>
+      }
+    </div>
+
+    <div class="mb-3 flex flex-wrap items-center gap-2">
+      @for (size of buttonSizes; track size) {
+        <button hlmBtn [size]="size">size: {{ size }}</button>
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button hlmBtn disabled>disabled</button>
+      <button hlmBtn variant="destructive" disabled>disabled destructive</button>
+      <a hlmBtn variant="link" href="#">link as anchor</a>
+    </div>
+  </section>
+
+  <!-- Badge -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Badge</h2>
+    <div class="flex flex-wrap items-center gap-2">
+      @for (variant of badgeVariants; track variant) {
+        <span hlmBadge [variant]="variant">{{ variant }}</span>
+      }
+    </div>
+  </section>
+
+  <!-- Input + Label -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Input &amp; Label</h2>
+    <div class="grid gap-4 sm:grid-cols-2">
+      <div class="grid gap-1.5">
+        <label hlmLabel for="recipe-name">Recipe name</label>
+        <input hlmInput id="recipe-name" placeholder="Tomato soup" />
+      </div>
+      <div class="grid gap-1.5">
+        <label hlmLabel for="recipe-portions">Portions</label>
+        <input hlmInput id="recipe-portions" type="number" value="2" />
+      </div>
+      <div class="grid gap-1.5">
+        <label hlmLabel for="recipe-disabled">Disabled</label>
+        <input hlmInput id="recipe-disabled" placeholder="Disabled" disabled />
+      </div>
+      <div class="grid gap-1.5">
+        <label hlmLabel for="recipe-invalid">Invalid</label>
+        <input hlmInput id="recipe-invalid" placeholder="Invalid" aria-invalid="true" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Checkbox -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Checkbox</h2>
+    <div class="flex flex-col gap-3">
+      <div class="flex items-center gap-2">
+        <hlm-checkbox inputId="cb-unchecked" />
+        <label hlmLabel for="cb-unchecked">Unchecked</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <hlm-checkbox inputId="cb-checked" checked />
+        <label hlmLabel for="cb-checked">Checked</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <hlm-checkbox inputId="cb-indeterminate" [indeterminate]="true" />
+        <label hlmLabel for="cb-indeterminate">Indeterminate</label>
+      </div>
+      <div class="flex items-center gap-2">
+        <hlm-checkbox inputId="cb-disabled" disabled />
+        <label hlmLabel for="cb-disabled">Disabled</label>
+      </div>
+    </div>
+  </section>
+
+  <!-- Separator -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Separator</h2>
+    <p class="text-sm">Above the horizontal separator</p>
+    <hlm-separator class="my-3" />
+    <p class="text-sm">Below the horizontal separator</p>
+    <div class="mt-4 flex h-10 items-center gap-3 text-sm">
+      <span>Left</span>
+      <hlm-separator orientation="vertical" />
+      <span>Right</span>
+    </div>
+  </section>
+
+  <!-- Card -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Card</h2>
+    <div hlmCard class="max-w-sm">
+      <div hlmCardHeader>
+        <h3 hlmCardTitle>Tomato soup</h3>
+        <p hlmCardDescription>2 portions &middot; 25 minutes</p>
+      </div>
+      <div hlmCardContent>
+        <p class="text-sm">
+          A card groups a recipe's title, description and actions.
+        </p>
+      </div>
+      <div hlmCardFooter class="gap-2">
+        <button hlmBtn size="sm">Add to plan</button>
+        <button hlmBtn size="sm" variant="outline">Edit</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Select -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Select</h2>
+    <div class="flex flex-wrap items-start gap-4">
+      <hlm-select placeholder="Pick a unit" class="w-48">
+        <hlm-select-trigger>
+          <hlm-select-value />
+        </hlm-select-trigger>
+        <hlm-select-content>
+          @for (unit of units; track unit) {
+            <hlm-select-item [value]="unit">{{ unit }}</hlm-select-item>
+          }
+        </hlm-select-content>
+      </hlm-select>
+
+      <hlm-select placeholder="Disabled" class="w-48" disabled>
+        <hlm-select-trigger>
+          <hlm-select-value />
+        </hlm-select-trigger>
+        <hlm-select-content>
+          @for (unit of units; track unit) {
+            <hlm-select-item [value]="unit">{{ unit }}</hlm-select-item>
+          }
+        </hlm-select-content>
+      </hlm-select>
+    </div>
+  </section>
+
+  <!-- Tabs -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Tabs</h2>
+    <div hlmTabs tab="ingredients">
+      <div hlmTabsList class="w-fit">
+        <button hlmTabsTrigger="ingredients">Ingredients</button>
+        <button hlmTabsTrigger="steps">Steps</button>
+        <button hlmTabsTrigger="notes" disabled>Notes (disabled)</button>
+      </div>
+      <div hlmTabsContent="ingredients" class="pt-3 text-sm">
+        500 g tomatoes, 1 onion, 200 ml cream
+      </div>
+      <div hlmTabsContent="steps" class="pt-3 text-sm">
+        Chop, simmer, blend, season.
+      </div>
+      <div hlmTabsContent="notes" class="pt-3 text-sm">Not reachable.</div>
+    </div>
+  </section>
+
+  <!-- Dialog -->
+  <section class="mb-10">
+    <h2 class="mb-3 text-lg font-medium">Dialog</h2>
+    <hlm-dialog>
+      <button hlmBtn hlmDialogTrigger>Delete recipe</button>
+
+      <hlm-dialog-content *hlmDialogPortal class="sm:max-w-md">
+        <div hlmDialogHeader>
+          <h3 hlmDialogTitle>Delete this recipe?</h3>
+          <p hlmDialogDescription>
+            This cannot be undone. The recipe is removed from every planned
+            week.
+          </p>
+        </div>
+        <div hlmDialogFooter class="gap-2">
+          <button hlmBtn variant="outline" hlmDialogClose>Cancel</button>
+          <button hlmBtn variant="destructive" hlmDialogClose>Delete</button>
+        </div>
+      </hlm-dialog-content>
+    </hlm-dialog>
+  </section>
+</div>

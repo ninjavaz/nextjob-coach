@@ -1,0 +1,61 @@
+schema: spec-driven
+
+context: |
+  Project: nextjob-coach — interview preparation for programmers / IT roles.
+  Core flow: paste CV once -> create a recruitment (Recruitment) by pasting a job offer
+  and choosing seniority -> LLM generates ~10 questions with answers in one call
+  (categories: OFFER, GAP) -> generate more on demand -> Study mode (question + answer,
+  next / previous) or Quiz mode (user answers, LLM evaluates and gives feedback,
+  attempts stored as history).
+
+  Tech stack (non-negotiable):
+  - Frontend: Angular 22 standalone components, Nx 23 monorepo, Tailwind CSS v4
+    (plain CSS, no SCSS), spartan/ui (libs in frontend/libs/ui, alias @nextjob-coach/ui).
+    App lives in frontend/apps/web.
+  - Backend: Spring Boot 4, Java 21, Maven, in backend/.
+  - Database: PostgreSQL 16.
+  - LLM: called only from the backend via Spring AI 2.x. Provider/model TBD.
+  - Generated questions, answers and feedback use the language of the job offer;
+    UI stays English. Quiz verdict: GOOD / PARTIAL / WRONG.
+  - Deployment: Docker + Docker Compose. Local dev runs without Docker.
+  - CI/CD: GitHub Actions, later phase.
+
+  Conventions:
+  - Conventional Commits, enforced by a git hook.
+  - All file names, code, comments and docs in English. UI is English (i18n later).
+  - All config via environment variables — no hardcoded credentials, no API keys in the repo.
+  - Keep everything minimal: no overengineering, no premature abstractions.
+
+  Scope notes:
+  - MVP views: Profile (CV), Recruitments, Recruitment detail, Study mode, Quiz mode, My Account.
+  - My Account is deferred: one pre-created user, no auth. Do not plan auth work
+    unless a change explicitly asks for it.
+  - Later phase, do not plan unless asked: follow-up questions in Study mode,
+    GENERAL question category (based on a specialization from the profile),
+    CV upload as PDF (MVP is plain text only).
+
+  Working agreement:
+  - Dominik is the sole developer and writes all application code himself.
+    Planning artifacts describe WHAT to build and WHY, so he can implement it.
+    Do not include ready-to-paste implementation code in artifacts.
+
+rules:
+  proposal:
+    - Keep it short — problem, solution, non-goals. No filler sections.
+    - State explicitly which MVP views the change touches.
+  spec:
+    - Write requirements as observable user-facing behaviour, not implementation.
+    - Cover frontend and backend behaviour separately when a change spans both.
+    - For LLM features, specify the expected output shape and the failure behaviour.
+  design:
+    - Only write a design section when the choice is non-obvious; skip it otherwise.
+    - Name the API endpoints and database tables involved, but no code snippets.
+  tasks:
+    - Order tasks backend-first (schema -> API -> frontend), each independently verifiable.
+    - Keep tasks at the level of "what to build", not step-by-step code instructions.
+
+operations:
+  apply:
+    guidance:
+      - Explain the approach before touching any application code, and let Dominik write it.
+      - Infrastructure and config files (Docker, CI, env) may be generated directly.
