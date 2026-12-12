@@ -13,6 +13,9 @@ NextJob Coach takes one job offer and the user's CV and generates focused questi
 split into what the offer requires and where the CV is weak.
 Primary user: a software developer / IT specialist with a concrete interview coming up (first user: the author).
 
+Nearest alternative: [career-ops](https://github.com/career-ops-hq/career-ops), a local AI-CLI job search kit with broad scope.
+NextJob Coach differs by focusing only on interview prep for one offer, in the browser, with graded quiz history.
+
 ## 2. MVP scope
 
 ### Must have
@@ -30,7 +33,7 @@ Primary user: a software developer / IT specialist with a concrete interview com
 ### Not now
 
 - My Account page (profile settings, account deletion) — sign-in only in the MVP
-- Plugin / skill version (e.g. a free Claude plugin using the user's own subscription) — revisit after M3
+- Plugin / skill version or local bring-your-own-key mode (e.g. a free Claude plugin using the user's own subscription) — revisit after M3
 - `GENERAL` category — general questions based on a specialization from the profile (or derived from the CV)
 - Follow-up questions in Study mode (chat with the LLM about the current question)
 - CV upload as PDF
