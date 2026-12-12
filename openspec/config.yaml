@@ -27,9 +27,10 @@ context: |
   - Keep everything minimal: no overengineering, no premature abstractions.
 
   Scope notes:
-  - MVP views: Profile (CV), Recruitments, Recruitment detail, Study mode, Quiz mode, My Account.
-  - My Account is deferred: one pre-created user, no auth. Do not plan auth work
-    unless a change explicitly asks for it.
+  - Source of truth for scope: docs/SPEC.md.
+  - MVP views: Sign-in, Profile (CV), Recruitments, Recruitment detail, Study mode, Quiz mode.
+  - Auth in MVP = OAuth2 login (Google + GitHub) via Spring Security, no own passwords.
+    My Account page is deferred.
   - Later phase, do not plan unless asked: follow-up questions in Study mode,
     GENERAL question category (based on a specialization from the profile),
     CV upload as PDF (MVP is plain text only).
