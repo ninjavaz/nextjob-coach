@@ -13,41 +13,10 @@ Dominik is the sole developer. He initializes and writes all application code hi
   by hand is the point — guide him step by step (what to create, which annotation/class and why),
   review what he wrote, and point out what interviewers typically ask about the topic at hand.
 
-## Product Context
+## Product & Scope
 
-Interview prep for programmers / IT roles. English UI (i18n later). Core flow:
-1. User pastes their CV once (stored in the profile)
-2. User creates a **recruitment** (code: `Recruitment`) by pasting a job offer and choosing a seniority level
-3. An LLM compares the offer with the CV and generates an initial set of ~10 questions with answers,
-   each in one category:
-   - **Offer** — topics required by the offer
-   - **Gap** — topics from the offer that are missing or weak in the CV
-   (General questions, e.g. based on a specialization from the profile, are a later phase)
-4. User can generate more questions on demand
-5. **Study mode** — question + answer, next / previous (later: ask follow-up questions)
-6. **Quiz mode** — question only, user types an answer, the LLM evaluates it and gives feedback; attempts are stored as history
-
-Target: developers preparing for a specific interview who want focused, offer-specific practice.
-
-## Tech Stack (non-negotiable)
-
-- **Frontend:** Angular 22, standalone components, Nx 23 monorepo, Tailwind CSS v4 (plain CSS, no SCSS), spartan/ui
-- **Backend:** Spring Boot 4, Java 21, Maven
-- **Database:** PostgreSQL
-- **LLM:** called from the backend only — never from the browser, via Spring AI 2.x. Provider/model TBD (cheap model first).
-- **Containerization:** Docker + Docker Compose (deployment only, not required for local dev)
-- **CI/CD:** GitHub Actions (later phase — not now)
-
-## Spec (MVP)
-
-See `docs/SPEC.md` for the full spec. Views:
-
-1. **Profile (CV)** — paste and edit CV text.
-2. **Recruitments** — list of recruitments; create a new one (offer text + seniority).
-3. **Recruitment detail** — question list with category filter, "Generate more" button.
-4. **Study mode** — one question at a time with its answer, next / previous.
-5. **Quiz mode** — answer questions, get LLM evaluation, see previous attempts.
-6. **My Account** — deferred. For now: one pre-created user, no auth.
+`docs/SPEC.md` is the single source of truth for the product: problem, MVP scope (must have / not now),
+main user flow, stack decisions, roadmap and promotion plan. Read it before planning any change.
 
 ## Project Structure (target)
 
