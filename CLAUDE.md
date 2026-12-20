@@ -15,8 +15,8 @@ Dominik is the sole developer. He initializes and writes all application code hi
 
 ## Product & Scope
 
-`docs/SPEC.md` is the single source of truth for the product: problem, MVP scope (must have / not now),
-main user flow, stack decisions, roadmap and promotion plan. Read it before planning any change.
+`docs/brief.md` is the single source of truth for the product (factory step 1): problem, users, MVP features with acceptance criteria, out of scope.
+Visual style: `docs/design.md` (factory step 2). Read the brief before planning any change.
 
 ## Project Structure (target)
 
@@ -33,7 +33,8 @@ nextjob-coach/
 ├── .env.example
 ├── .gitignore
 ├── docs/
-│   ├── SPEC.md
+│   ├── brief.md
+│   ├── design.md
 │   └── TODO.md
 ├── README.md
 └── CLAUDE.md

@@ -27,7 +27,7 @@ context: |
   - Keep everything minimal: no overengineering, no premature abstractions.
 
   Scope notes:
-  - Source of truth for scope: docs/SPEC.md.
+  - Source of truth for scope: docs/brief.md (style: docs/design.md).
   - MVP views: Sign-in, Profile (CV), Recruitments, Recruitment detail, Study mode, Quiz mode.
   - Auth in MVP = OAuth2 login (Google + GitHub) via Spring Security, no own passwords.
     My Account page is deferred.

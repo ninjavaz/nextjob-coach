@@ -1,7 +1,7 @@
 ## todo
 
 - [ ] Init git repo, first commit, push to GitHub
-- [ ] Plan MVP scope (OpenSpec) and settle open questions from SPEC.md
+- [ ] Plan MVP scope (OpenSpec) and settle open decisions from brief.md
 - [ ] Choose LLM provider + model (via Spring AI 2.x)
 - [ ] Init Spring Boot 4 project - Java 21
 - [ ] Write down models and relations (User, Profile, Recruitment, Question, QuizAnswer)
